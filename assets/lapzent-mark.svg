@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Lapzent mark">
+  <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="#f5f5f7" stroke="#d2d2d7"/>
+  <rect x="10" y="9" width="28" height="23" rx="3.5" fill="#fff" stroke="#1d1d1f" stroke-width="2.4"/>
+  <path d="M6.5 36h35l-3.5 4H10z" fill="#1d1d1f"/>
+  <path d="M17 27v-5m7 5V18m7 9V14" fill="none" stroke="#0071e3" stroke-linecap="round" stroke-width="2.7"/>
+</svg>

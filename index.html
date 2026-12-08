@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="description" content="Browse laptop brands, compare verified model specifications, and find the right machine for your needs.">
+    <title>Lapzent</title>
+    <link rel="icon" href="./assets/lapzent-mark.svg?v=3" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-width header-main">
+        <a class="brand" href="./" aria-label="Lapzent home">
+          <img src="./assets/lapzent-mark.svg?v=2" width="38" height="38" alt="">
+          <span>lapzent<span class="brand-period">.</span></span>
+        </a>
+        <a class="header-compare" href="#catalog">
+          <span class="compare-icon" aria-hidden="true">⇄</span>
+          <span>Compare</span>
+          <span class="compare-count" id="header-compare-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="brand-finder site-width" id="brand-finder" aria-labelledby="brand-finder-title">
+        <div class="brand-finder-bar">
+          <svg class="brand-finder-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="7" y="6" width="25" height="31" rx="4"></rect>
+            <path d="M3 41h33M13 32h13"></path>
+            <circle cx="34" cy="31" r="8"></circle>
+            <path d="m40 37 5 5"></path>
+          </svg>
+          <div>
+            <h2 id="brand-finder-title">Laptop brands</h2>
+            <p id="brand-picker-summary">Choose a brand to browse models by release year.</p>
+          </div>
+          <button class="brand-picker-toggle" id="brand-picker-toggle" type="button" aria-expanded="true" aria-controls="brand-finder-panel">
+            All brands <span aria-hidden="true">⌃</span>
+          </button>
+        </div>
+        <div class="brand-finder-panel" id="brand-finder-panel">
+          <div class="brand-finder-grid" id="brand-finder-grid" aria-label="Laptop brands"></div>
+          <div class="brand-series" id="brand-series" hidden>
+            <p class="brand-series-title" id="brand-series-title"></p>
+            <div class="brand-series-grid" id="brand-series-grid" role="group" aria-labelledby="brand-series-title"></div>
+          </div>
+          <button class="all-brands-button" type="button" id="all-brands">All brands</button>
+        </div>
+      </section>
+
+      <div class="site-width page-layout">
+        <div class="content-column">
+          <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">2026 models, grouped by series</p>
+                <h2 id="catalog-title">All laptops</h2>
+              </div>
+              <a class="text-link" href="#catalog" id="clear-filters">Reset filters <span aria-hidden="true">↺</span></a>
+            </div>
+
+            <div class="catalog-tools">
+              <label class="search-box" for="laptop-search">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input id="laptop-search" type="search" maxlength="80" placeholder="Search laptops, brands, or specs…" autocomplete="off">
+                <kbd>/</kbd>
+              </label>
+              <label class="sort-control" for="sort-laptops">
+                <span class="sr-only">Sort laptops</span>
+                <select id="sort-laptops">
+                  <option value="year-desc">Release year (newest)</option>
+                  <option value="year-asc">Release year (oldest)</option>
+                  <option value="model">Model name (A–Z)</option>
+                  <option value="brand">Brand order (chronological)</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="results-count sr-only" id="results-count" aria-live="polite"></p>
+            <div class="release-year-groups" id="release-year-groups" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">⌕</span>
+              <h3 id="empty-title">No laptops found</h3>
+              <p id="empty-description">Try a different search or clear your filters.</p>
+              <button class="button button-dark" id="empty-reset" type="button">Show all laptops</button>
+            </div>
+          </section>
+
+          <section class="model-spec-page" id="model-specs" aria-labelledby="model-title" hidden>
+            <nav class="breadcrumbs model-breadcrumbs" aria-label="Breadcrumb">
+              <a href="./">Home</a><span aria-hidden="true">›</span>
+              <a href="#catalog">Laptops</a><span aria-hidden="true">›</span>
+              <strong id="model-breadcrumb-name"></strong>
+            </nav>
+            <div class="model-spec-heading">
+              <div>
+                <p class="section-kicker" id="model-brand"></p>
+                <h2 id="model-title"></h2>
+                <p class="model-spec-note" id="model-spec-note">Configurations vary by region and SKU. Test measurements are shown only when the linked source reports them.</p>
+              </div>
+              <a class="model-back-link" href="#catalog">‹ Back to laptops</a>
+            </div>
+            <div class="model-spec-groups" id="model-spec-groups"></div>
+            <div class="model-source-row">
+              <span>Source</span>
+              <a class="text-link" id="model-source-link" target="_blank" rel="noopener noreferrer nofollow">Manufacturer specifications ↗</a>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-width footer-inner">
+        <a class="brand footer-brand" href="./">
+          <img src="./assets/lapzent-mark.svg?v=2" width="30" height="30" alt="">
+          <span>lapzent<span class="brand-period">.</span></span>
+        </a>
+        <p>Independent specs for your next big idea.</p>
+        <span class="footer-copy">© 2026 Lapzent</span>
+      </div>
+    </footer>
+
+    <button class="floating-brand-access" id="floating-brand-access" type="button" aria-controls="brand-finder-panel" aria-expanded="true" aria-hidden="true" inert>
+      <span aria-hidden="true">⌃</span> All brands
+    </button>
+
+    <div class="compare-tray" id="compare-tray" aria-live="polite" hidden>
+      <div class="compare-tray-inner site-width">
+        <div class="tray-label"><span class="tray-icon" aria-hidden="true">⇄</span><span><strong id="tray-count">0 selected</strong><small>Compare up to 3 laptops</small></span></div>
+        <div class="tray-products" id="tray-products"></div>
+        <div class="tray-actions">
+          <button class="tray-clear" id="clear-compare" type="button">Clear</button>
+          <button class="button button-light tray-compare-button" id="compare-button" type="button" disabled>Compare now <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      <div class="compare-dialog-heading">
+        <p class="section-kicker">Side-by-side</p>
+        <h2 id="compare-dialog-title">Laptop comparison<span class="heading-dot">.</span></h2>
+      </div>
+      <div id="compare-table-wrap" class="compare-table-wrap"></div>
+    </dialog>
+  </body>
+</html>
